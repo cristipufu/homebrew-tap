@@ -1,13 +1,13 @@
 class Ghostback < Formula
   desc "Recover coding-agent conversations in native Ghostty terminals"
   homepage "https://github.com/cristipufu/ghostback"
-  url "https://github.com/cristipufu/ghostback/archive/refs/tags/v0.3.2.tar.gz"
-  sha256 "d16f66ef36dcb2bce8bec8ac4e2f5b2c55a8f22e1d1773bbb17cbb783246a22e"
+  url "https://github.com/cristipufu/ghostback/archive/refs/tags/v0.3.3.tar.gz"
+  sha256 "54754e5bca599870098bfb8ad4017486029ceb8d3175cb70b2ddd3d9bec2b9bf"
   license "MIT"
 
   bottle do
-    root_url "https://github.com/cristipufu/homebrew-tap/releases/download/ghostback-v0.3.2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "1f250dc26441864c0fb1f55b7e349b38f094af387a71417f4fb7b839b6490b06"
+    root_url "https://github.com/cristipufu/homebrew-tap/releases/download/ghostback-v0.3.3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "430f52b0e4ba07a8563bbb3cbdb0905c46e3b371eb4034cf1a7f15ed573381a2"
   end
 
   depends_on "rust" => :build
