@@ -5,6 +5,11 @@ class Ghostback < Formula
   sha256 "d16f66ef36dcb2bce8bec8ac4e2f5b2c55a8f22e1d1773bbb17cbb783246a22e"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/cristipufu/homebrew-tap/releases/download/ghostback-v0.3.2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "1f250dc26441864c0fb1f55b7e349b38f094af387a71417f4fb7b839b6490b06"
+  end
+
   depends_on "rust" => :build
   depends_on :macos
 
