@@ -5,8 +5,20 @@ Each package points to the releases in its own upstream repository.
 
 | Package | Description | Upstream |
 | --- | --- | --- |
+| `acpee` | MCP coordinator for ACP coding agents | [cristipufu/acpee](https://github.com/cristipufu/acpee) |
 | `strata` | Native macOS file manager | [cristipufu/strata-files](https://github.com/cristipufu/strata-files) |
 | `ghostback` | Automatic coding-agent session recovery for Ghostty | [cristipufu/ghostback](https://github.com/cristipufu/ghostback) |
+
+## Install acpee
+
+```sh
+brew install cristipufu/tap/acpee
+acpee profiles
+```
+
+Attach `acpee stdio` to your coordinator’s MCP configuration. Install the ACP harnesses you want to run separately.
+
+The prebuilt bottle targets Apple Silicon on macOS 26 (Tahoe). On other supported macOS and Linux systems, Homebrew builds acpee from source with Rust.
 
 ## Install Strata
 
