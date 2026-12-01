@@ -14,6 +14,8 @@ Each package points to the releases in its own upstream repository.
 ```sh
 brew install cristipufu/tap/acpee
 acpee profiles
+acpee profiles claude
+acpee profiles claude --model "Opus 5.5"  # If listed by your adapter
 ```
 
 Attach `acpee stdio` to your coordinator’s MCP configuration. Install the ACP harnesses you want to run separately.
