@@ -5,6 +5,11 @@ class Graveyard < Formula
   sha256 "6d130f186c466253aa0a1e6151328a507f6a691955da98f7337d2cd1901061e0"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/cristipufu/homebrew-tap/releases/download/graveyard-v0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "cc814ce10f7304aaf36231d6e17242a33ffcebf8043c9ca669184ab05fb8c708"
+  end
+
   depends_on "rust" => :build
   depends_on :macos
 
