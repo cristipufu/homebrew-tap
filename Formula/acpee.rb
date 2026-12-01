@@ -5,8 +5,8 @@ class Acpee < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/cristipufu/acpee/releases/download/v0.2.2/acpee-homebrew-v0.2.2-aarch64-apple-darwin.tar.gz"
-      sha256 "d6e2af3e1b814f19d4299f541ebf1ec56fb2aafaff17cbeabfc59c3f05c55ed9"
+      url "https://github.com/cristipufu/acpee/releases/download/v0.2.3/acpee-homebrew-v0.2.3-aarch64-apple-darwin.tar.gz"
+      sha256 "ea6bbca4db2ac566194116365776858e2659860911be4b2989ca0ada6f1430e9"
 
       resource "claude-agent-acp" do
         url "https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v0.113.0/claude-agent-acp-darwin-arm64.zip"
@@ -15,8 +15,8 @@ class Acpee < Formula
     end
 
     on_intel do
-      url "https://github.com/cristipufu/acpee/releases/download/v0.2.2/acpee-homebrew-v0.2.2-x86_64-apple-darwin.tar.gz"
-      sha256 "9bb7208347d677720e07684ac75d8cd09569535b2c08978c4d1c193e7377e775"
+      url "https://github.com/cristipufu/acpee/releases/download/v0.2.3/acpee-homebrew-v0.2.3-x86_64-apple-darwin.tar.gz"
+      sha256 "f9361e2d434d3ec09e0125eeeb3300b43cf801e39742295b8471dd1de5d7ac76"
 
       resource "claude-agent-acp" do
         url "https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v0.113.0/claude-agent-acp-darwin-x64.zip"
@@ -27,8 +27,8 @@ class Acpee < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/cristipufu/acpee/releases/download/v0.2.2/acpee-homebrew-v0.2.2-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "7982cdb0d2fdb0d05221bfec06653f4553dfbbd4a2e5f9814a2a94a48e761d9a"
+      url "https://github.com/cristipufu/acpee/releases/download/v0.2.3/acpee-homebrew-v0.2.3-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "2ccc41360df541c94997c533d03f2960174719c6cb9f8d2225e7ee94e5a50ed2"
 
       resource "claude-agent-acp" do
         url "https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v0.113.0/claude-agent-acp-linux-arm64.tar.gz"
@@ -37,8 +37,8 @@ class Acpee < Formula
     end
 
     on_intel do
-      url "https://github.com/cristipufu/acpee/releases/download/v0.2.2/acpee-homebrew-v0.2.2-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "8b66842642fe73c1c530e5a2929f140855db7e58d2e0cebee0053cb21f9a58ab"
+      url "https://github.com/cristipufu/acpee/releases/download/v0.2.3/acpee-homebrew-v0.2.3-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "d9add6b6b75dae8a93f37bafd562e3d0268167b5701655dce1788adf29211e97"
 
       resource "claude-agent-acp" do
         url "https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v0.113.0/claude-agent-acp-linux-x64.tar.gz"
