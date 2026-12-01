@@ -1,13 +1,13 @@
 class Graveyard < Formula
   desc "Coordinate coding agents in native Ghostty terminals"
   homepage "https://github.com/cristipufu/graveyard"
-  url "https://github.com/cristipufu/graveyard/archive/refs/tags/v0.1.5.tar.gz"
-  sha256 "04873ca693382443c3c5cd3803648514aa490e2b45311fd393cbb25dde2c2071"
+  url "https://github.com/cristipufu/graveyard/archive/refs/tags/v0.1.6.tar.gz"
+  sha256 "7952a1f08ad6c4e829ad15a8730eec825c362459dd615373fa3698dc1cff3ae4"
   license "MIT"
 
   bottle do
-    root_url "https://github.com/cristipufu/homebrew-tap/releases/download/graveyard-v0.1.5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "42dfd7ac740fe34afbf244b340f430e596d70b2f1e14d25bc989024451705c8d"
+    root_url "https://github.com/cristipufu/homebrew-tap/releases/download/graveyard-v0.1.6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "f5694cccc64fddd83491055c6b2ae3152b40e9f11f402b5d4169c135b50050a3"
   end
 
   depends_on "rust" => :build
