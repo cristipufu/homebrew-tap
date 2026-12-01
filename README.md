@@ -18,9 +18,9 @@ acpee profiles claude
 acpee profiles claude --model "Opus 5.5"  # If listed by your adapter
 ```
 
-Attach `acpee stdio` to your coordinator’s MCP configuration. Install the ACP harnesses you want to run separately.
+Attach `acpee stdio` to your coordinator’s MCP configuration. The formula installs private Codex and Claude ACP adapters for macOS and Linux on Apple Silicon/ARM64 and x86_64. Each adapter launches the coding CLI already on your daemon’s `PATH`. Install, sign in to, and update those CLIs independently. The other acpee profiles also use their installed CLI.
 
-The prebuilt bottle targets Apple Silicon on macOS 26 (Tahoe). On other supported macOS and Linux systems, Homebrew builds acpee from source with Rust.
+Run `acpee profiles` to see the selected paths or a missing executable’s setup instructions. Set `CODEX_PATH` or `CLAUDE_CODE_EXECUTABLE` in the daemon environment to select a specific CLI.
 
 ## Install Graveyard
 
