@@ -6,8 +6,8 @@ Each package points to the releases in its own upstream repository.
 | Package | Description | Upstream |
 | --- | --- | --- |
 | `acpee` | MCP coordinator for ACP coding agents | [cristipufu/acpee](https://github.com/cristipufu/acpee) |
+| `graveyard` | Coding-agent coordinator for Ghostty | [cristipufu/graveyard](https://github.com/cristipufu/graveyard) |
 | `strata` | Native macOS file manager | [cristipufu/strata-files](https://github.com/cristipufu/strata-files) |
-| `ghostback` | Automatic coding-agent session recovery for Ghostty | [cristipufu/ghostback](https://github.com/cristipufu/ghostback) |
 
 ## Install acpee
 
@@ -21,6 +21,42 @@ acpee profiles claude --model "Opus 5.5"  # If listed by your adapter
 Attach `acpee stdio` to your coordinator’s MCP configuration. Install the ACP harnesses you want to run separately.
 
 The prebuilt bottle targets Apple Silicon on macOS 26 (Tahoe). On other supported macOS and Linux systems, Homebrew builds acpee from source with Rust.
+
+## Install Graveyard
+
+```sh
+brew install cristipufu/tap/graveyard
+graveyard setup --dry-run
+graveyard setup
+```
+
+Requires macOS, Ghostty 1.4+, and zsh or bash. Homebrew builds this version from
+source. The **Update Graveyard** workflow checks upstream stable releases hourly
+and can be run manually. It builds from checksummed source, tests setup and
+uninstall with a disposable HOME, then publishes a bottle for Apple Silicon on
+macOS 26 (Tahoe). That bottle needs no Rust runtime or compiler. Other
+configurations keep building from source.
+
+Setup installs shell and agent hooks and the login helper. Open a new Ghostty
+tab afterward and allow Automation access if prompted. Check capture with
+`graveyard status`.
+
+Graveyard uses Homebrew's stable executable path and picks up upgrades:
+
+```sh
+brew update
+brew upgrade graveyard
+```
+
+Remove account integration before uninstalling the formula:
+
+```sh
+graveyard uninstall
+brew uninstall graveyard
+```
+
+Saved sessions are retained. The workflow uses this tap's `GITHUB_TOKEN`; no
+Apple signing credentials or cross-repository token are needed.
 
 ## Install Strata
 
@@ -42,42 +78,6 @@ brew install --cask strata
 
 If you already installed Strata manually, Homebrew refuses to overwrite it. An identical copy of the same release
 can be adopted with `brew install --cask --adopt cristipufu/tap/strata`.
-
-## Install Ghostback
-
-```sh
-brew install cristipufu/tap/ghostback
-ghostback setup --dry-run
-ghostback setup
-```
-
-Requires macOS, Ghostty 1.4+, and zsh or bash. The current prebuilt bottle targets
-Apple Silicon on macOS 26 (Tahoe); other configurations build from source with
-Homebrew's build dependencies. The bottle needs no Rust runtime or compiler.
-
-Setup is an explicit account-level step: it installs shell/agent hooks and the
-login helper. Open a new Ghostty tab afterward and allow Automation access if
-prompted. Check capture with `ghostback status`.
-
-Ghostback uses Homebrew's stable executable path and picks up upgrades:
-
-```sh
-brew update
-brew upgrade ghostback
-```
-
-Remove account integration before uninstalling the formula:
-
-```sh
-ghostback uninstall
-brew uninstall ghostback
-```
-
-Saved sessions are retained. The **Update Ghostback** workflow checks upstream
-stable releases hourly and can be run manually. It builds from checksummed source,
-tests setup/uninstall with a disposable HOME, builds and tests a Homebrew bottle,
-and publishes the bottle and formula update. It uses this tap's `GITHUB_TOKEN`;
-no Apple signing credentials or cross-repository token are needed.
 
 ## Updates
 

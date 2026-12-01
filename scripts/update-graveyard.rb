@@ -6,14 +6,14 @@ require "open3"
 require "rubygems/version"
 require "tempfile"
 
-module GhostbackRelease
+module GraveyardRelease
   module_function
 
   def version(release)
     raise "Expected a published stable release" if release["draft"] || release["prerelease"]
 
     match = /\Av(\d+\.\d+\.\d+)\z/.match(release.fetch("tag_name"))
-    raise "Ghostback release tag must be vX.Y.Z" unless match
+    raise "Graveyard release tag must be vX.Y.Z" unless match
 
     match[1]
   end
@@ -21,16 +21,16 @@ module GhostbackRelease
   def source_url(version)
     raise "Invalid version" unless /\A\d+\.\d+\.\d+\z/.match?(version)
 
-    "https://github.com/cristipufu/ghostback/archive/refs/tags/v#{version}.tar.gz"
+    "https://github.com/cristipufu/graveyard/archive/refs/tags/v#{version}.tar.gz"
   end
 
   def formula(version, checksum)
     raise "Invalid checksum" unless /\A[0-9a-f]{64}\z/.match?(checksum)
 
     <<~FORMULA
-      class Ghostback < Formula
-        desc "Recover coding-agent conversations in native Ghostty terminals"
-        homepage "https://github.com/cristipufu/ghostback"
+      class Graveyard < Formula
+        desc "Coordinate coding agents in native Ghostty terminals"
+        homepage "https://github.com/cristipufu/graveyard"
         url "#{source_url(version)}"
         sha256 "#{checksum}"
         license "MIT"
@@ -54,29 +54,29 @@ module GhostbackRelease
         def caveats
           <<~EOS
             Enable recovery for your account:
-              ghostback setup --dry-run
-              ghostback setup
+              graveyard setup --dry-run
+              graveyard setup
 
             Open a new Ghostty tab and allow Automation access when prompted.
-            Inspect capture with: ghostback status
+            Inspect capture with: graveyard status
 
-            After upgrading, rerun ghostback setup and restart Pi/OpenCode.
+            After upgrading, rerun graveyard setup.
 
-            Before removing Ghostback, remove its account integration:
-              ghostback uninstall
-              brew uninstall ghostback
+            Before removing Graveyard, remove its account integration:
+              graveyard uninstall
+              brew uninstall graveyard
 
             Saved conversation state is retained.
           EOS
         end
 
         test do
-          assert_match version.to_s, shell_output("\#{bin}/ghostback --version")
+          assert_match version.to_s, shell_output("\#{bin}/graveyard --version")
           %w[
             ZDOTDIR XDG_CONFIG_HOME CODEX_HOME CLAUDE_CONFIG_DIR GROK_HOME
-            PI_CODING_AGENT_DIR OPENCODE_CONFIG_DIR OPENCODE_TUI_CONFIG
+            OPENCODE_CONFIG_DIR OPENCODE_TUI_CONFIG
           ].each { |key| ENV.delete(key) }
-          system bin/"ghostback", "--state-dir", testpath/"state", "setup", "--dry-run", "--no-launch"
+          system bin/"graveyard", "--state-dir", testpath/"state", "setup", "--dry-run", "--no-launch"
           refute_path_exists testpath/"state"
         end
       end
@@ -86,7 +86,7 @@ module GhostbackRelease
   def needs_update?(release_version, content)
     current = content[/archive\/refs\/tags\/v(\d+\.\d+\.\d+)\.tar\.gz/, 1]
     return true unless current
-    raise "Refusing a Ghostback downgrade" if Gem::Version.new(release_version) < Gem::Version.new(current)
+    raise "Refusing a Graveyard downgrade" if Gem::Version.new(release_version) < Gem::Version.new(current)
 
     current != release_version || !content.include?("  bottle do\n")
   end
@@ -99,13 +99,13 @@ module GhostbackRelease
   end
 
   def update
-    release = JSON.parse(command("gh", "api", "repos/cristipufu/ghostback/releases/latest"))
+    release = JSON.parse(command("gh", "api", "repos/cristipufu/graveyard/releases/latest"))
     selected = version(release)
-    path = File.expand_path("../Formula/ghostback.rb", __dir__)
+    path = File.expand_path("../Formula/graveyard.rb", __dir__)
     content = File.exist?(path) ? File.read(path) : ""
     changed = needs_update?(selected, content)
     if changed
-      Tempfile.create(["ghostback-source", ".tar.gz"]) do |source|
+      Tempfile.create(["graveyard-source", ".tar.gz"]) do |source|
         command("curl", "--fail", "--location", "--retry", "2", "--max-time", "120", "--output", source.path, source_url(selected))
         FileUtils.mkdir_p(File.dirname(path))
         File.write(path, formula(selected, Digest::SHA256.file(source.path).hexdigest))
@@ -114,16 +114,16 @@ module GhostbackRelease
     if ENV["GITHUB_OUTPUT"]
       File.open(ENV.fetch("GITHUB_OUTPUT"), "a") { |out| out.puts("changed=#{changed}\nversion=#{selected}") }
     end
-    puts "Ghostback #{selected}: #{changed ? 'bottle build needed' : 'up to date'}"
+    puts "Graveyard #{selected}: #{changed ? 'bottle build needed' : 'up to date'}"
   end
 end
 
 if $PROGRAM_NAME == __FILE__
   require "fileutils"
   begin
-    GhostbackRelease.update
+    GraveyardRelease.update
   rescue StandardError => e
-    warn "Ghostback update failed: #{e.message}"
+    warn "Graveyard update failed: #{e.message}"
     exit 1
   end
 end
