@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Update Strata's cask only after verifying the latest stable release download."""
+"""Update the Strata Files cask only after verifying the latest stable release download."""
 import hashlib
 import json
 import os
@@ -13,6 +13,7 @@ API = f"https://api.github.com/repos/{REPOSITORY}/releases/latest"
 DOWNLOADS = f"https://github.com/{REPOSITORY}/releases/download"
 VERSION = r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
 MAX_DOWNLOAD = 512 * 1024 * 1024
+RENAMED_RELEASE = (0, 9, 0)
 
 
 def read(url, limit):
@@ -67,7 +68,19 @@ def dmg_checksum(data):
     return matches[0]
 
 
-def update(path=ROOT / "Casks/strata.rb"):
+def version_numbers(version):
+    return tuple(map(int, version.split(".")))
+
+
+def artifacts(version):
+    if version_numbers(version) >= RENAMED_RELEASE:
+        app, command = "Strata Files.app", "stratafiles"
+    else:
+        app, command = "Strata.app", "strata"
+    return f'  app "{app}"\n  binary "#{{appdir}}/{app}/Contents/Helpers/{command}"'
+
+
+def update(path=ROOT / "Casks/strata-files.rb"):
     release = json.loads(read(API, 1024 * 1024))
     version = release_version(release)
     source = path.read_text()
@@ -76,18 +89,23 @@ def update(path=ROOT / "Casks/strata.rb"):
     if len(versions) != 1 or len(checksums) != 1:
         raise ValueError("Expected one version and one SHA-256 in the cask")
     current = versions[0][0]
-    if tuple(map(int, version.split("."))) <= tuple(map(int, current.split("."))):
-        print(f"Strata {current} is already current")
+    if version_numbers(version) <= version_numbers(current):
+        print(f"Strata Files {current} is already current")
         return False
+    installed = artifacts(current)
+    declarations = re.findall(r"^[ \t]*(?:app|binary)\b.*$", source, re.M)
+    if declarations != installed.splitlines() or installed not in source:
+        raise ValueError(f"Unexpected app or binary in the cask for {current}")
     checksum_url = asset_url(release, "SHA256SUMS.txt")
     dmg_url = asset_url(release, "Strata.dmg")
     checksum = dmg_checksum(read(checksum_url, 64 * 1024))
     if download_sha256(dmg_url) != checksum:
         raise ValueError("DMG SHA-256 does not match SHA256SUMS.txt")
-    updated = source.replace(f'  version "{current}"', f'  version "{version}"', 1)
+    updated = source.replace(installed, artifacts(version), 1)
+    updated = updated.replace(f'  version "{current}"', f'  version "{version}"', 1)
     updated = updated.replace(f'  sha256 "{checksums[0]}"', f'  sha256 "{checksum}"', 1)
     path.write_text(updated)
-    print(f"Updated Strata from {current} to {version}")
+    print(f"Updated Strata Files from {current} to {version}")
     return True
 
 

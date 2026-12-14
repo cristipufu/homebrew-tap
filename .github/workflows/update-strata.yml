@@ -1,4 +1,4 @@
-name: Update Strata
+name: Update Strata Files
 
 on:
   schedule:
@@ -30,10 +30,10 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/update-strata.py
-          if ! git diff --quiet -- Casks/strata.rb; then
+          if ! git diff --quiet -- Casks/strata-files.rb; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-      # Pushes made with GITHUB_TOKEN do not start the Check Strata workflow.
+      # Pushes made with GITHUB_TOKEN do not start the Check Strata Files workflow.
       # Perform those same checks here before publishing an automatic update.
       - name: Check installation and uninstallation
         if: steps.update.outputs.changed == 'true'
@@ -47,6 +47,6 @@ jobs:
           gh auth setup-git
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add Casks/strata.rb
-          git commit -m 'Strata: update to the latest stable release'
+          git add Casks/strata-files.rb
+          git commit -m 'Strata Files: update to the latest stable release'
           git push origin HEAD:main

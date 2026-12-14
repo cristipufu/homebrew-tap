@@ -1,11 +1,11 @@
-name: Check Strata
+name: Check Strata Files
 
 on:
   push:
     branches: [main]
-    paths: ["Casks/strata.rb", "scripts/*strata*", "tests/*strata*", ".github/workflows/*strata.yml"]
+    paths: ["Casks/strata-files.rb", "cask_renames.json", "scripts/*strata*", "tests/*strata*", ".github/workflows/*strata.yml"]
   pull_request:
-    paths: ["Casks/strata.rb", "scripts/*strata*", "tests/*strata*", ".github/workflows/*strata.yml"]
+    paths: ["Casks/strata-files.rb", "cask_renames.json", "scripts/*strata*", "tests/*strata*", ".github/workflows/*strata.yml"]
   workflow_dispatch:
 
 permissions:

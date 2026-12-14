@@ -7,7 +7,7 @@ Each package points to the releases in its own upstream repository.
 | --- | --- | --- |
 | `acpee` | MCP coordinator for ACP coding agents | [cristipufu/acpee](https://github.com/cristipufu/acpee) |
 | `graveyard` | Coding-agent coordinator for Ghostty | [cristipufu/graveyard](https://github.com/cristipufu/graveyard) |
-| `strata` | Native macOS file manager | [cristipufu/strata-files](https://github.com/cristipufu/strata-files) |
+| `strata-files` | Native macOS file manager | [cristipufu/strata-files](https://github.com/cristipufu/strata-files) |
 
 ## Install acpee
 
@@ -58,48 +58,57 @@ brew uninstall graveyard
 Saved sessions are retained. The workflow uses this tap's `GITHUB_TOKEN`; no
 Apple signing credentials or cross-repository token are needed.
 
-## Install Strata
+## Install Strata Files
 
 Install [Strata Files](https://stratafiles.app/) using Homebrew:
 
 ```sh
-brew install --cask cristipufu/tap/strata
+brew install --cask cristipufu/tap/strata-files
 ```
 
-Requires an Apple silicon Mac running macOS 26 (Tahoe) or later. Homebrew installs `Strata.app` in Applications and
-links the bundled `strata` command into its executable directory. Use `strata --help` to see its options.
+Requires an Apple silicon Mac running macOS 26 (Tahoe) or later. Starting with 0.9.0, Homebrew installs
+`Strata Files.app` and links the `stratafiles` command. Run `stratafiles --help` to see its options.
+Earlier versions install `Strata.app` and `strata`. Homebrew redirects the previous cask name
+`cristipufu/tap/strata` to `cristipufu/tap/strata-files`.
+
+If Homebrew asks you to trust the renamed cask, review [the cask](Casks/strata-files.rb) and run
+`brew trust --cask cristipufu/tap/strata-files`. Then retry the install or upgrade.
 
 You can also add the tap before installing:
 
 ```sh
 brew tap cristipufu/tap
-brew install --cask strata
+brew install --cask strata-files
 ```
 
-If you already installed Strata manually, Homebrew refuses to overwrite it. An identical copy of the same release
-can be adopted with `brew install --cask --adopt cristipufu/tap/strata`.
+If you already installed Strata Files manually, Homebrew refuses to overwrite it. An identical copy of the same release
+can be adopted with `brew install --cask --adopt cristipufu/tap/strata-files`.
 
 ## Updates
 
-Strata includes its own updater. To update explicitly through Homebrew, including apps with an in-app updater:
+For the 0.9.0 rename, let Homebrew update both the app and the command. Leave the old file manager at
+its installed path until the upgrade finishes. If you already moved it, check that another app hasn't
+taken its place before you run the upgrade.
 
 ```sh
 brew update
-brew upgrade --cask --greedy strata
+brew upgrade --cask --greedy cristipufu/tap/strata-files
 ```
 
-The **Update Strata** workflow checks the latest stable [GitHub release](https://github.com/cristipufu/strata-files/releases/latest)
+Update scripts to use `stratafiles` and links to use `stratafiles://`. The old names can belong to another app.
+
+The **Update Strata Files** workflow checks the latest stable [GitHub release](https://github.com/cristipufu/strata-files/releases/latest)
 hourly and can also be run manually from Actions. GitHub may delay scheduled runs; the tap updates after a successful run.
 It verifies the downloaded DMG against the release's `SHA256SUMS.txt`, checks the cask and tests installation before
 committing the new version. It uses this repository's `GITHUB_TOKEN`; no additional secrets are required.
 
 Only stable `vX.Y.Z` releases are accepted. Older versions and prereleases cannot replace the current cask. The cask
-uses a versioned download URL and checksum. Release downloads remain hosted in the Strata application repository.
+uses a versioned download URL and checksum. Release downloads remain hosted in the Strata Files repository.
 
 ## Uninstall
 
 ```sh
-brew uninstall --cask strata
+brew uninstall --cask strata-files
 ```
 
 This removes the app and Homebrew's CLI link. Application preferences, saved state and credentials are retained.
@@ -108,13 +117,13 @@ This removes the app and Homebrew's CLI link. Application preferences, saved sta
 
 Add macOS application definitions under `Casks/` and source-built command-line packages under `Formula/`.
 Document each new package in the table above. Keep release URLs, checksums, platform requirements and update
-workflows specific to each package's upstream repository. Strata's scripts and workflows provide its own checks
+workflows specific to each package's upstream repository. The Strata Files scripts and workflows provide checks
 and release updater; future packages can have independent workflows.
 
 ```sh
 python3 -m unittest discover -s tests
 python3 scripts/update-strata.py
-brew style --cask cristipufu/tap/strata
-brew audit --cask --online cristipufu/tap/strata
-brew livecheck --cask cristipufu/tap/strata
+brew style --cask cristipufu/tap/strata-files
+brew audit --cask --online cristipufu/tap/strata-files
+brew livecheck --cask cristipufu/tap/strata-files
 ```

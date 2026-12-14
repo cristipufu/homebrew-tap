@@ -14,15 +14,21 @@ class UpdateTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
-        self.path = Path(self.temporary.name) / "strata.rb"
-        self.original = 'cask "strata" do\n  version "0.7.4"\n  sha256 "' + "a" * 64 + '"\n  app "Strata.app"\nend\n'
+        self.path = Path(self.temporary.name) / "strata-files.rb"
+        self.original = (
+            'cask "strata-files" do\n  version "0.7.4"\n  sha256 "' + "a" * 64 + '"\n'
+            '  app "Strata.app"\n  binary "#{appdir}/Strata.app/Contents/Helpers/strata"\nend\n'
+        )
         self.path.write_text(self.original)
+        self.publish("0.7.5")
+        self.sums = ("b" * 64 + "  Strata.dmg\n" + "c" * 64 + "  Strata.zip\n").encode()
+
+    def publish(self, version):
         self.release = {
-            "tag_name": "v0.7.5", "draft": False, "prerelease": False,
-            "assets": [{"name": name, "browser_download_url": f"{updater.DOWNLOADS}/v0.7.5/{name}"}
+            "tag_name": f"v{version}", "draft": False, "prerelease": False,
+            "assets": [{"name": name, "browser_download_url": f"{updater.DOWNLOADS}/v{version}/{name}"}
                        for name in ["Strata.dmg", "SHA256SUMS.txt"]],
         }
-        self.sums = ("b" * 64 + "  Strata.dmg\n" + "c" * 64 + "  Strata.zip\n").encode()
 
     def run_update(self):
         with patch.object(updater, "read", side_effect=[json.dumps(self.release).encode(), self.sums]), \
@@ -32,6 +38,34 @@ class UpdateTests(unittest.TestCase):
     def test_verified_release_changes_only_version_and_checksum(self):
         self.assertTrue(self.run_update())
         self.assertEqual(self.path.read_text(), self.original.replace('"0.7.4"', '"0.7.5"').replace("a" * 64, "b" * 64))
+
+    def test_release_switches_both_artifacts_together_and_keeps_the_cask_name(self):
+        for version in ["0.9.0", "0.10.0", "1.0.0"]:
+            with self.subTest(version=version):
+                self.path.write_text(self.original.replace("0.7.4", "0.8.16"))
+                self.publish(version)
+                self.assertTrue(self.run_update())
+                updated = self.path.read_text()
+                self.assertIn('cask "strata-files" do', updated)
+                self.assertIn('  app "Strata Files.app"', updated)
+                self.assertIn('  binary "#{appdir}/Strata Files.app/Contents/Helpers/stratafiles"', updated)
+                self.assertNotIn("Strata.app", updated)
+                self.publish("1.0.1")
+                self.assertTrue(self.run_update())
+                self.assertEqual(self.path.read_text(), updated.replace(version, "1.0.1"))
+
+    def test_unexpected_artifacts_refuse_the_whole_rename(self):
+        self.publish("0.9.0")
+        for source in [
+            self.original.replace("Helpers/strata", "Helpers/another"),
+            self.original.replace('Helpers/strata"', 'Helpers/strata", target: "another"'),
+            self.original.replace("end\n", '  binary "another"\nend\n'),
+        ]:
+            with self.subTest(source=source):
+                self.path.write_text(source)
+                with self.assertRaisesRegex(ValueError, "Unexpected app or binary"):
+                    self.run_update()
+                self.assertEqual(self.path.read_text(), source)
 
     def test_same_or_older_version_does_not_download_or_change_cask(self):
         for tag in ["v0.7.4", "v0.7.3", "v0.6.99"]:

@@ -1,4 +1,4 @@
-cask "strata" do
+cask "strata-files" do
   version "0.8.16"
   sha256 "a565af871122c744a1ddf0045bc3a4e0e078046bd47fc7b2ac468d3b280c13b5"
 
