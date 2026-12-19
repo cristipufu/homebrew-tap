@@ -1,6 +1,6 @@
 cask "strata-files" do
-  version "0.9.0"
-  sha256 "7aaf6038233c73ceff973c82cd1a87f3f1b097f9dc530308ca91f25690bf7720"
+  version "0.9.1"
+  sha256 "8b1e952b4f943423528e90cd8833d08159640f5de4e6754ce559e7abbff1679a"
 
   url "https://github.com/cristipufu/strata-files/releases/download/v#{version}/Strata.dmg"
   name "Strata Files"
